@@ -1,6 +1,6 @@
 ﻿using KvizWebServer.Enums;
-using KvizWebServer.Models.Quiz;
-using QuizWebServer.Models.QuizSolution;
+using KvizWebServer.Models.Quizzes;
+using KvizWebServer.Models.QuizSolution;
 
 namespace KvizWebServer.Models.QuizSolution
 {

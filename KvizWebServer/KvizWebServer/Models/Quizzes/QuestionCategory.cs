@@ -1,4 +1,6 @@
-﻿namespace KvizWebServer.Models.Quiz
+﻿using System.Collections.Generic;
+
+namespace KvizWebServer.Models.Quizzes
 {
     public class QuestionCategory
     {

@@ -1,7 +1,7 @@
-﻿using QuizWebServer.Models.QuizSolution;
+﻿using KvizWebServer.Models.QuizSolution;
 using System.Collections.Generic;
 
-namespace QuizWebServer.Models.User
+namespace KvizWebServer.Models.User
 {
     public class User
     {

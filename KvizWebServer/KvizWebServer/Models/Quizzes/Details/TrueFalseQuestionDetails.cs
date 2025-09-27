@@ -1,7 +1,7 @@
 ﻿using KvizWebServer.Models.Abstraction;
-using KvizWebServer.Models.Quiz.Answer;
+using KvizWebServer.Models.Quizzes.Answer;
 
-namespace KvizWebServer.Models.Quiz.Details
+namespace KvizWebServer.Models.Quizzes.Details
 {
     public class TrueFalseQuestionDetails : QuestionDetailsBase
     {

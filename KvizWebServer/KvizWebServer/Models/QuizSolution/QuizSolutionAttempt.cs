@@ -1,9 +1,9 @@
-﻿using KvizWebServer.Models.Quiz;
+﻿using KvizWebServer.Models.Quizzes;
 using KvizWebServer.Models.QuizSolution;
 using System;
 using System.Collections.Generic;
 
-namespace QuizWebServer.Models.QuizSolution
+namespace KvizWebServer.Models.QuizSolution
 {
     public class QuizSolutionAttempt
     {

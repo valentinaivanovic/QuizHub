@@ -1,7 +1,9 @@
 ﻿using KvizWebServer.Enums;
-using QuizWebServer.Models.QuizSolution;
+using KvizWebServer.Models.QuizSolution;
+using System;
+using System.Collections.Generic;
 
-namespace KvizWebServer.Models.Quiz
+namespace KvizWebServer.Models.Quizzes
 {
     public class Quiz
     {

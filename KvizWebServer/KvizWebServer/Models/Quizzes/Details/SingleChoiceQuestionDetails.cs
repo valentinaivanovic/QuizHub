@@ -1,7 +1,8 @@
 ﻿using KvizWebServer.Models.Abstraction;
-using KvizWebServer.Models.Quiz.Answer;
+using KvizWebServer.Models.Quizzes.Answer;
+using System.Collections.Generic;
 
-namespace KvizWebServer.Models.Quiz.Details
+namespace KvizWebServer.Models.Quizzes.Details
 {
     public class SingleChoiceQuestionDetails : QuestionDetailsBase
     {

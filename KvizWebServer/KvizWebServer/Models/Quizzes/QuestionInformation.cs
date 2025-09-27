@@ -1,6 +1,6 @@
 ﻿using KvizWebServer.Enums;
 
-namespace KvizWebServer.Models.Quiz
+namespace KvizWebServer.Models.Quizzes
 {
     public class QuestionInformation
     {

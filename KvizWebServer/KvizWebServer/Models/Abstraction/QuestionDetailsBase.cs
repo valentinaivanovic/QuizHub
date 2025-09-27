@@ -1,4 +1,4 @@
-﻿using KvizWebServer.Models.Quiz;
+﻿using KvizWebServer.Models.Quizzes;
 
 namespace KvizWebServer.Models.Abstraction
 {
