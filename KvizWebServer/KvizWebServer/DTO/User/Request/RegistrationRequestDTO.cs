@@ -2,7 +2,7 @@
 using KvizWebServer.ValidationAttributes;
 using System.ComponentModel.DataAnnotations;
 
-namespace QuizWebServer.DTO.User.Request
+namespace KvizWebServer.DTO.User.Request
 {
     public class RegistrationRequestDTO
     {
