@@ -5,7 +5,7 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
-namespace QuizWebServer.DTO.Quiz.Request
+namespace KvizWebServer.DTO.Quiz.Request
 {
     [AtLeastOnePropertyRequired]
     public class UpdateQuizDTO

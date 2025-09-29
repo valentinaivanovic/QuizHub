@@ -507,6 +507,9 @@ namespace KvizWebServer.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
+                    b.Property<string>("Role")
+                        .HasColumnType("longtext");
+
                     b.HasKey("Username");
 
                     b.HasIndex("Email")

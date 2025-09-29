@@ -9,8 +9,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace KvizWebServer.Migrations
 {
     [DbContext(typeof(QuizHubDbContext))]
-    [Migration("20250927160757_InitMigration")]
-    partial class InitMigration
+    [Migration("20250928211918_InitialCreate")]
+    partial class InitialCreate
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -508,6 +508,9 @@ namespace KvizWebServer.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Role")
+                        .HasColumnType("longtext");
 
                     b.HasKey("Username");
 

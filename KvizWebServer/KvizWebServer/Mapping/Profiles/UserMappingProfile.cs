@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
+using KvizWebServer.DTO.User.Request;
 using KvizWebServer.DTO.User.Response;
 using KvizWebServer.Models.User;
-using QuizWebServer.DTO.User.Request;
 
 namespace KvizWebServer.Mapping.Profiles
 {

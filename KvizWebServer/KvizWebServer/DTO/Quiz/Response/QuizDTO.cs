@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace QuizWebServer.DTO.Quiz.Response
+namespace KvizWebServer.DTO.Quiz.Response
 {
     public class QuizDTO
     {

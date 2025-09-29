@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
-namespace QuizWebServer.DTO.Quiz.Request
+namespace KvizWebServer.DTO.Quiz.Request
 {
     public class CreateQuizDTO
     {

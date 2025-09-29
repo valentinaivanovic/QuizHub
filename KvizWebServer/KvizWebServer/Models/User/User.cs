@@ -12,7 +12,6 @@ namespace KvizWebServer.Models.User
         public string Password { get; set; }
 
         public string Image { get; set; }
-
         public List<QuizSolutionAttempt> QuizSolutionAttempts { get; set; }
     }
 }
