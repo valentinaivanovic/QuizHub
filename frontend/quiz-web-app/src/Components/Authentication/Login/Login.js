@@ -1,11 +1,17 @@
 import { useState } from "react";
 import { Form, Button, Card, Container, Row, Col, Alert } from "react-bootstrap";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { loginSuccess } from "../../../Store/authSlice"; // Proveri da li ti je tačna putanja do authSlice-a
 import axiosInstance from "../../../axios";
 
-function Login({ handleLogin }) {
+function Login() {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const validateEmail = (email) => {
     return /\S+@\S+\.\S+/.test(email);
@@ -42,9 +48,11 @@ function Login({ handleLogin }) {
       const { token } = response.data;
 
       if (token) {
-        handleLogin(token);
+        // Pozivamo Redux akciju umesto starog handleLogin prop-a
+        dispatch(loginSuccess(token));
         setIdentifier("");
         setPassword("");
+        navigate("/quizzes");
       } else {
         setError("Internal Server Error");
       }
@@ -55,7 +63,7 @@ function Login({ handleLogin }) {
   };
 
   return (
-    <Container className="d-flex  mt-5">
+    <Container className="d-flex mt-5">
       <Row className="justify-content-center align-self-center w-100">
         <Col xs={12} sm={8} md={6} lg={4}>
           <Card>
