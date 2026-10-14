@@ -72,7 +72,7 @@ const QuizResult = ({ attempt }) => {
           <p><strong>Score:</strong> {attempt.quizSolutionAttempt.scorePoints} points ({attempt.quizSolutionAttempt.scorePercentage}%)</p>
           <p><strong>Correct:</strong> {attempt.quizSolutionAttempt.numberOfCorrectAnswers} / {attempt.quizSolutionAttempt.numberOfAllAnswers}</p>
           <p><strong>Wrong:</strong> {attempt.quizSolutionAttempt.numberOfBadAnswers}</p>
-          <p><strong>Duration:</strong> {attempt.quizSolutionAttempt.duration}</p>
+          <p><strong>Duration:</strong>{" "}{attempt.quizSolutionAttempt.duration ? `${attempt.quizSolutionAttempt.duration.hours || 0}h ${attempt.quizSolutionAttempt.duration.minutes || 0}m ${attempt.quizSolutionAttempt.duration.seconds || 0}s` : "N/A"}</p>
           <p><strong>Attempt Date:</strong> {new Date(attempt.quizSolutionAttempt.attemptDate).toLocaleString()}</p>
         </div>
       </div>
