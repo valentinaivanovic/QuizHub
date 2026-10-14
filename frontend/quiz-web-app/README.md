@@ -1,70 +1,107 @@
-# Getting Started with Create React App
+KvizHub – Platforma za testiranje znanja
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Opis projekta
 
-## Available Scripts
+KvizHub je veb aplikacija za proveru znanja kroz interaktivne kvizove iz različitih oblasti. Korisnicima omogućava rešavanje kvizova sa vremenskim ograničenjem, pregled ostvarenih rezultata i poređenje rezultata sa drugim korisnicima putem rang liste.
 
-In the project directory, you can run:
+Projekat je proširen i unapređen u okviru diplomskog rada koji se bavi optimizacijom korisničke strane primenom mehanizama React okvira.
 
-### `npm start`
+Funkcionalnosti
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Korisnici
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Registracija i prijavljivanje.
 
-### `npm test`
+Pregled i filtriranje dostupnih kvizova.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Rešavanje kvizova sa vremenskim ograničenjem.
 
-### `npm run build`
+Automatsko izračunavanje rezultata.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Pregled prethodno ostvarenih rezultata.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Pregled rang liste.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Administratori
 
-### `npm run eject`
+Kreiranje, pregled, izmena i brisanje kvizova.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Upravljanje pitanjima i kategorijama.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Pregled rezultata korisnika.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Tehnologije
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Frontend
 
-## Learn More
+React
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+JavaScript
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+React Router
 
-### Code Splitting
+React Bootstrap
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Redux Toolkit
 
-### Analyzing the Bundle Size
+RTK Query
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Axios
 
-### Making a Progressive Web App
+Backend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Backend aplikacije obezbeđuje obradu zahteva, upravljanje podacima, autentifikaciju i poslovnu logiku sistema.
 
-### Advanced Configuration
+Optimizacija korisničke strane
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+U okviru projekta razmatrane su i primenjene izmene usmerene na organizaciju React komponenti, upravljanje stanjem aplikacije i komunikaciju sa serverskim API-jem.
 
-### Deployment
+Redux Toolkit – centralizovano upravljanje stanjem aplikacije.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+RTK Query – upravljanje API zahtevima i keširanje podataka.
 
-### `npm run build` fails to minify
+Izdvajanje komponenti – izdvajanje elemenata kvizova i pitanja u zasebne komponente radi bolje modularnosti i ponovne upotrebe koda.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Upravljanje API komunikacijom – organizacija komunikacije frontend dela aplikacije sa backend servisom.
+
+Efekti optimizacija procenjuju se poređenjem ponašanja i performansi aplikacije pre i posle izmena. Konkretni rezultati merenja biće prikazani nakon sprovođenja testiranja.
+
+Pokretanje frontenda
+
+Potrebno je imati instaliran Node.js i npm.
+
+Otvoriti terminal u direktorijumu frontend/quiz-web-app.
+
+Instalirati zavisnosti:
+
+npm install
+
+Pokrenuti aplikaciju u razvojnom režimu:
+
+npm start
+
+Otvoriti adresu http://localhost:3000.
+
+Backend servis mora biti pokrenut i pravilno konfigurisan da bi funkcionalnosti koje zavise od serverskih zahteva radile.
+
+Ispitivanje performansi
+
+Radi procene uspešnosti optimizacija, potrebno je uporediti početnu i optimizovanu verziju aplikacije pod istim uslovima testiranja.
+
+Mogu se pratiti sledeći pokazatelji:
+
+Vreme učitavanja stranica.
+
+Veličina produkcionog paketa.
+
+Broj i trajanje API zahteva.
+
+Broj ponovnih renderovanja komponenti.
+
+Potrošnja resursa tokom rešavanja kvizova.
+
+Rezultati merenja i zaključci o efektima optimizacija biće dokumentovani u diplomskom radu.
+
+Licenca
+
+Projekat je namenjen akademskoj upotrebi. Licenca repozitorijuma definiše uslove korišćenja i distribucije izvornog koda.
