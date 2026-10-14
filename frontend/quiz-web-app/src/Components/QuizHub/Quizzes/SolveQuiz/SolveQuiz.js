@@ -1,9 +1,10 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Container, Card, Button, Spinner, Alert } from "react-bootstrap";
 import { useParams } from "react-router-dom";
 import Question from "../../../../Models/Question";
 import QuizResult from "../QuizResult/QuizResult";
 import axiosInstance from "../../../../axios";
+import QuestionCard from "./QuestionCard";
 
 function SolveQuiz() {
   const { id } = useParams();
@@ -80,6 +81,29 @@ function SolveQuiz() {
       setLoadingQuestions(false);
     }
   };
+
+  const handleAnswerChange = useCallback((questionID, value) => {
+    setQuestions((prevQuestions) =>
+        prevQuestions.map((question) => {
+            if (question.questionID !== questionID) {
+                return question;
+            }
+
+            const updatedQuestion = Object.assign(
+                Object.create(Object.getPrototypeOf(question)),
+                question
+            );
+
+            if (question.type === "MultipleChoice") {
+                updatedQuestion.userAnswers = value;
+            } else {
+                updatedQuestion.userAnswer = value;
+            }
+
+            return updatedQuestion;
+        })
+    );
+}, []);
 
   const handleFinishQuiz = () => {
     const validationErrors = [];
@@ -212,118 +236,15 @@ function SolveQuiz() {
                 
                 <div className="mt-4">
                   <h5>Questions</h5>
-                  {questions.map((q, index) => (
-                    <Card key={q.questionID} className="my-3">
-                      <Card.Header>
-                        <strong>Question {index + 1}</strong> - {q.questionCategory}
-                      </Card.Header>
-                      <Card.Body>
-                        <p><b>Text : </b>{q.text}</p>
-                        <p><b>Type : </b>{q.type}</p>
-                        <div className="card border border-secondary p-1 mb-1">
-
-                          {q.type === "SingleChoice" && q.answers.length > 0 && (
-                            <div>
-                              {q.answers.map((ans) => (
-                                <div key={ans.answerID} className="form-check">
-                                  <input
-                                    className="form-check-input border-primary"
-                                    type="radio"
-                                    name={`question-${q.questionID}`}
-                                    value={ans.answerText}
-                                    checked={q.userAnswer === ans.answerText}
-                                    onChange={() => {
-                                      const newQuestions = [...questions];
-                                      const qToUpdate = newQuestions.find(qq => qq.questionID === q.questionID);
-                                      if (qToUpdate) {
-                                        qToUpdate.userAnswer = ans.answerText;
-                                      }
-                                      setQuestions(newQuestions);
-                                    }}
-                                  />
-                                  <label className="form-check-label">{ans.answerText}</label>
-                                </div>
-                              ))}
-                            </div>
-                          )}
-
-                          {q.type === "MultipleChoice" && q.answers.length > 0 && (
-                            <div>
-                              {q.answers.map((ans) => (
-                                <div key={ans.answerID} className="form-check">
-                                  <input
-                                    className="form-check-input border-primary"
-                                    type="checkbox"
-                                    value={ans.answerText}
-                                    checked={q.userAnswers?.includes(ans.answerText) || false}
-                                    onChange={() => {
-                                      const newQuestions = [...questions];
-                                      const qToUpdate = newQuestions.find(qq => qq.questionID === q.questionID);
-
-                                      if (qToUpdate) {
-                                        if (!qToUpdate.userAnswers) qToUpdate.userAnswers = [];
-
-                                        if (qToUpdate.userAnswers.includes(ans.answerText)) {
-                                          qToUpdate.userAnswers = qToUpdate.userAnswers.filter(text => text !== ans.answerText);
-                                        } else {
-                                          qToUpdate.userAnswers.push(ans.answerText);
-                                        }
-                                      }
-
-                                      setQuestions(newQuestions);
-                                    }}
-                                  />
-                                  <label className="form-check-label">{ans.answerText}</label>
-                                </div>
-                              ))}
-                            </div>
-                          )}
-
-                          {q.type === "TrueFalse" && (
-                            <div>
-                              {["True", "False"].map((val) => (
-                                <div key={val} className="form-check">
-                                  <input
-                                    className="form-check-input border-primary"
-                                    type="radio"
-                                    name={`question-${q.questionID}`}
-                                    value={val}
-                                    checked={q.userAnswer === val}
-                                    onChange={() => {
-                                      const newQuestions = [...questions];
-                                      const qToUpdate = newQuestions.find(qq => qq.questionID === q.questionID);
-                                      if (qToUpdate) {
-                                        qToUpdate.userAnswer = val;
-                                      }
-                                      setQuestions(newQuestions);
-                                    }}
-                                  />
-                                  <label className="form-check-label">{val}</label>
-                                </div>
-                              ))}
-                            </div>
-                          )}
-
-                          {q.type === "FillIn" && (
-                            <input
-                              type="text"
-                              className="form-control "
-                              value={q.userAnswer}
-                              onChange={(e) => {
-                                const newQuestions = [...questions];
-                                const qToUpdate = newQuestions.find(qq => qq.questionID === q.questionID);
-                                if (qToUpdate) {
-                                  qToUpdate.userAnswer = e.target.value;
-                                }
-                                setQuestions(newQuestions);
-                              }}
-                              placeholder="Write your answer here"
-                            />
-                          )}
-                        </div>
-                      </Card.Body>
-                    </Card>
-                  ))}
+                    {questions.map((question, index) => (
+    <QuestionCard
+        key={question.questionID}
+        question={question}
+        index={index}
+        onAnswerChange={handleAnswerChange}
+    />
+))}
+                  
                 </div>
                 <div className="d-flex justify-content-center mt-3">
                   <Button
